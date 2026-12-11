@@ -1,21 +1,19 @@
 <?php
+
 namespace Pbo\Marketplace;
 
-require_once __DIR__ . '/PropertyConstan.php';
+require_once('./PropertyConstan.php');
+require_once('./Payment.php');
 
-class Jasa {
+use Pbo\Marketplace\Produk;
+use Pbo\Marketplace\Payment;
+
+class Jasa  {
 
     use Produk;
 
-    public function payment($tipe) {
+    public function payment (Payment $payment) {
 
-        return match($tipe) {
-            "virtual" => 'Virtual Account',
-            "qris" => 'QRIS',
-            default => 'hanya bisa pembayaran va dan qris'
-        };
-
+    return $payment->pay();
     }
-
 }
-
